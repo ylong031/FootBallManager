@@ -1,0 +1,76 @@
+﻿@model FootBallManager.Models.PlayerReadOnlyVM
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Player</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Name)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Name)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.SelectedNationality)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.SelectedNationality)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Age)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Age)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Height)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Height)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Weight)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Weight)
+        </dd>
+
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.SelectedPositions)
+        </dt>
+        <dd class="col-sm-10">
+            @foreach(var position in Model.SelectedPositions)
+            {
+                <span class="badge bg-secondary me-1">@position</span>
+			}
+        
+        </dd>
+        <dt class="col-sm-2">
+			<h6>Teams</h6>
+		</dt>
+		<dd class="col-sm-10">
+            @foreach (var contract in Model.PlayerContracts)
+            {
+                <p>@contract.TeamName</p>
+				<p>Jersey Number: @contract.JerseyNumber</p>
+				<p>Salary: $@contract.Salary</p>
+				<p>Current Contract: @(contract.IsCurrent ? "Yes" : "No")</p>
+              
+            }
+
+        </dd>
+
+
+
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</div>
