@@ -161,6 +161,26 @@ namespace FootBallManager.Data.Migrations
                         .HasFilter("[NormalizedName] IS NOT NULL");
 
                     b.ToTable("AspNetRoles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "889e93dc-ddca-47f1-bd27-8c2e8cd40a1d",
+                            Name = "Administrator",
+                            NormalizedName = "Administrator"
+                        },
+                        new
+                        {
+                            Id = "00fe64fc-5fe5-4c57-9c42-7467f072329c",
+                            Name = "Manager",
+                            NormalizedName = "Manager"
+                        },
+                        new
+                        {
+                            Id = "6fb4f8bd-053f-49b2-913f-e8328357b4a2",
+                            Name = "Player",
+                            NormalizedName = "Player"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -251,6 +271,24 @@ namespace FootBallManager.Data.Migrations
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
                     b.ToTable("AspNetUsers", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "72689a89-0739-4534-834c-23964c08d148",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "c8631fed-0326-4f8c-a955-decaac2a020c",
+                            Email = "admin@gmail.com",
+                            EmailConfirmed = true,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "ADMIN@GMAIL.COM",
+                            NormalizedUserName = "ADMIN@GMAIL.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEEQMkz3m8mdSLDmKfdhaae179Mv36OWWcenNGB45ShQQPzpBsFeciJJKhb6vGMZRhA==",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "9713deb3-8046-4cdd-94d9-491bb9b6b006",
+                            TwoFactorEnabled = false,
+                            UserName = "admin@gmail.com"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
@@ -315,6 +353,13 @@ namespace FootBallManager.Data.Migrations
                     b.HasIndex("RoleId");
 
                     b.ToTable("AspNetUserRoles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            UserId = "72689a89-0739-4534-834c-23964c08d148",
+                            RoleId = "889e93dc-ddca-47f1-bd27-8c2e8cd40a1d"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>

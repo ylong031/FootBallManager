@@ -6,69 +6,51 @@
 
 <h1>Details</h1>
 
-<div>
-    <h4>Player</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Name)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Name)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.SelectedNationality)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.SelectedNationality)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Age)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Age)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Height)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Height)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Weight)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Weight)
-        </dd>
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Player Profile</h4>
+        </div>
+        <div class="card-body">
+            <dl class="row mb-3">
+                <dt class="col-sm-3 fw-bold">@Html.DisplayNameFor(model => model.Name)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Name)</dd>
 
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.SelectedPositions)
-        </dt>
-        <dd class="col-sm-10">
-            @foreach(var position in Model.SelectedPositions)
-            {
-                <span class="badge bg-secondary me-1">@position</span>
-			}
-        
-        </dd>
-        <dt class="col-sm-2">
-			<h6>Teams</h6>
-		</dt>
-		<dd class="col-sm-10">
-            @foreach (var contract in Model.PlayerContracts)
-            {
-                <p>@contract.TeamName</p>
-				<p>Jersey Number: @contract.JerseyNumber</p>
-				<p>Salary: $@contract.Salary</p>
-				<p>Current Contract: @(contract.IsCurrent ? "Yes" : "No")</p>
-              
-            }
+                <dt class="col-sm-3 fw-bold">@Html.DisplayNameFor(model => model.SelectedNationality)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.SelectedNationality)</dd>
 
-        </dd>
+                <dt class="col-sm-3 fw-bold">@Html.DisplayNameFor(model => model.Age)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Age)</dd>
 
+                <dt class="col-sm-3 fw-bold">@Html.DisplayNameFor(model => model.Height)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Height)</dd>
 
+                <dt class="col-sm-3 fw-bold">@Html.DisplayNameFor(model => model.Weight)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Weight)</dd>
 
-    </dl>
+                <dt class="col-sm-3 fw-bold">@Html.DisplayNameFor(model => model.SelectedPositions)</dt>
+                <dd class="col-sm-9">
+                    @foreach (var position in Model.SelectedPositions)
+                    {
+                        <span class="badge bg-info text-dark me-1">@position</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-3 fw-bold">Teams</dt>
+                <dd class="col-sm-9">
+                    @foreach (var contract in Model.PlayerContracts)
+                    {
+                        <div class="border rounded p-2 mb-2 bg-light">
+                            <p class="mb-1"><strong>Team:</strong> @contract.TeamName</p>
+                            <p class="mb-1"><strong>Jersey Number:</strong> @contract.JerseyNumber</p>
+                            <p class="mb-1"><strong>Salary:</strong> $@contract.Salary</p>
+                            <p class="mb-0"><strong>Current Contract:</strong> @(contract.IsCurrent ? "✅ Yes" : "❌ No")</p>
+                        </div>
+                    }
+                </dd>
+            </dl>
+        </div>
+    </div>
 </div>
 <div>
     <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |

@@ -1,0 +1,41 @@
+﻿@model List<UserRolesViewModel>
+
+<h2>Manage Users</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Roles</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Email</td>
+                <td>@string.Join(", ", user.Roles)</td>
+                <td>
+                    <form asp-action="AddRole" method="post">
+                        <input type="hidden" name="userId" value="@user.UserId" />
+                        <select name="roleName">
+                            <option value="Administrator">Administrator</option>
+                            <option value="Manager">Manager</option>
+                            <option value="Player">Player</option>
+                        </select>
+                        <button type="submit" class="btn btn-success">Add Role</button>
+                    </form>
+                    <form asp-action="RemoveRole" method="post" style="margin-top:5px;">
+                        <input type="hidden" name="userId" value="@user.UserId" />
+                        <select name="roleName">
+                            <option value="Administrator">Administrator</option>
+                            <option value="Manager">Manager</option>
+                            <option value="Player">Player</option>
+                        </select>
+                        <button type="submit" class="btn btn-danger">Remove Role</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
